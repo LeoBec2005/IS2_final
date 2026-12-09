@@ -7,7 +7,11 @@ from catalogo.web.app import create_app
 class ProductApiTests(unittest.TestCase):
     def setUp(self):
         self.repository = InMemoryProductRepository()
-        self.client = create_app(self.repository).test_client()
+        self.app = create_app(self.repository)
+        self.client = self.app.test_client()
+
+    def tearDown(self):
+        self.app.extensions["catalogo_engine"].dispose()
 
     def test_create_and_get_product(self):
         response = self.client.post(
