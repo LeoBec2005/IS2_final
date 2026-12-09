@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">GESTIÓN COMERCIAL</p>
+      <h1>Catálogo</h1>
+    </div>
+    <span class="status"><span></span> Sistema activo</span>
+  </header>
+  <main>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="grid">
+      <article class="card">
+        <h2>Productos</h2>
+        <form id="product-form">
+          <label>Nombre<input name="name" required maxlength="200"></label>
+          <label>Precio<input name="price" type="number" min="0.01" step="0.01" required></label>
+          <button>Agregar producto</button>
+        </form>
+        <ul id="products" class="records"></ul>
+      </article>
+      <article class="card">
+        <h2>Categorías</h2>
+        <form id="category-form">
+          <label>Nombre<input name="name" required maxlength="120"></label>
+          <label>Descripción<input name="description" maxlength="500"></label>
+          <button>Agregar categoría</button>
+        </form>
+        <ul id="categories" class="records"></ul>
+      </article>
+      <article class="card">
+        <h2>Clientes</h2>
+        <form id="customer-form">
+          <label>Nombre<input name="name" required maxlength="200"></label>
+          <label>Email<input name="email" type="email" required maxlength="320"></label>
+          <button>Agregar cliente</button>
+        </form>
+        <ul id="customers" class="records"></ul>
+      </article>
+      <article class="card">
+        <h2>Nuevo pedido</h2>
+        <form id="order-form">
+          <label>Cliente<select name="customer_id" id="order-customer" required></select></label>
+          <label>Producto<select name="product_id" id="order-product" required></select></label>
+          <label>Cantidad<input name="quantity" type="number" min="1" step="1" value="1" required></label>
+          <button>Crear pedido</button>
+        </form>
+        <h3>Pedidos recientes</h3>
+        <ul id="orders" class="records"></ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

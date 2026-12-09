@@ -1,61 +1,57 @@
-# Catalogo Lab 05
+# Catálogo
 
-Proyecto base pequeño para practicar las actividades del laboratorio de pruebas
-unitarias, integración, dobles de prueba y cobertura.
+Aplicación modular para gestionar productos, categorías, clientes y pedidos. La API
+está construida con Flask, usa SQLAlchemy ORM y PostgreSQL en Docker Compose. Para
+desarrollo local, la base de datos predeterminada es SQLite (`catalogo.db`).
 
-## Requisitos
+## Inicio rápido
 
-- Python 3.10 o superior
-- `pip`
+### Docker Compose (PostgreSQL)
 
-## Preparar el entorno
+```bash
+docker compose up --build
+```
+
+La aplicación estará disponible en <http://localhost:5000>. Para detenerla:
+
+```bash
+docker compose down
+```
+
+Los datos de PostgreSQL persisten en el volumen `catalogo_postgres`.
+
+### Desarrollo local
+
+Requiere Python 3.10 o superior.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
+python -m catalogo.web.app
 ```
 
-En Windows, activa el entorno con `.venv\Scripts\activate`.
+Se puede configurar `DATABASE_URL`, por ejemplo:
+`postgresql+psycopg://usuario:clave@localhost:5432/catalogo`.
 
-## Ejecutar las pruebas
+### Pruebas
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Generar cobertura
+## Interfaz
 
-```bash
-coverage run -m unittest discover -s tests
-coverage report -m
-coverage html
-```
+La interfaz web en `/` permite registrar y consultar productos, categorías y
+clientes, además de crear pedidos de un producto. La API JSON está documentada en
+[docs/API.md](docs/API.md).
 
-El reporte HTML queda en `htmlcov/index.html`.
+## Estructura
 
-## Ejecutar la API web
-
-```bash
-python -m catalogo.web.app
-```
-
-La API queda disponible en `http://127.0.0.1:5000`:
-
-- `GET /products`: listar productos
-- `POST /products`: crear producto con JSON `{"name": "Cafe", "price": "3.50"}`
-- `GET /products/1`: consultar producto por ID
-
-## Estructura y actividades
-
-- `src/catalogo/domain/product.py`: entidad e invariantes del dominio.
-- `src/catalogo/domain/repositories.py`: contrato del repositorio.
-- `src/catalogo/application/product_service.py`: servicio de aplicación.
-- `src/catalogo/infrastructure/memory_repository.py`: repositorio en memoria para el ejemplo.
-- `src/catalogo/web/app.py`: API Flask y punto de composición.
-- `tests/test_product.py`: pruebas unitarias de la entidad.
-- `tests/test_product_service.py`: pruebas del servicio usando `unittest.mock`.
-- `tests/test_web.py`: pruebas de integración de la API con el repositorio real en memoria.
-
-Las pruebas son ejemplos iniciales: agrega casos, cambia el comportamiento siguiendo
-TDD y registra las tareas/issues del equipo en GitHub Projects como pide la guía.
+- `src/catalogo/domain`: entidad de producto, errores y contratos.
+- `src/catalogo/application`: casos de uso.
+- `src/catalogo/infrastructure`: SQLAlchemy ORM y repositorios; se conserva el
+  repositorio en memoria para pruebas.
+- `src/catalogo/web`: controladores Flask por módulo, serialización, plantillas y
+  recursos estáticos.
+- `tests`: pruebas unitarias e integración.
